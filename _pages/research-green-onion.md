@@ -8,6 +8,7 @@ classes: wide
 {% if site.active_lang == 'en' %}
 
 ## Green Onion Branching Point Detection
+{% include tech-summary.html key="green-onion" %}
 
 ### Overview
 
@@ -50,6 +51,7 @@ The detection pipeline runs on edge devices suitable for agricultural production
 {% else %}
 
 ## 小ねぎ分岐部検出
+{% include tech-summary.html key="green-onion" %}
 
 ### 概要
 

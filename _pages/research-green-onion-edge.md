@@ -12,6 +12,7 @@ project_key: green-onion-edge
 {% if site.active_lang == 'en' %}
 
 ## Edge-Detection-Based Green Onion Branching Point Detection
+{% include tech-summary.html key="green-onion-edge" %}
 
 ### Overview
 
@@ -50,6 +51,7 @@ Evaluation on Raspberry Pi 3 achieved **90.6%** detection rate for branching-poi
 {% else %}
 
 ## エッジ検出による小ねぎ分岐部検出
+{% include tech-summary.html key="green-onion-edge" %}
 
 ### 概要
 

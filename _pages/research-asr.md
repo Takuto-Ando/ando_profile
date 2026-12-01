@@ -12,6 +12,7 @@ project_key: asr
 {% if site.active_lang == 'en' %}
 
 ## Speech Recognition (ASR) on IMAX (CGLA)
+{% include tech-summary.html key="asr" %}
 
 ### Overview
 
@@ -71,6 +72,7 @@ Energy efficiency (PDP): IMAX achieves **1.90x** better energy than Jetson AGX O
 {% else %}
 
 ## 音声認識（ASR）の IMAX（CGLA）上での高効率実装
+{% include tech-summary.html key="asr" %}
 
 ### 概要
 

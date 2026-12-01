@@ -6,13 +6,26 @@
   {% capture back_path %}/research/#{{ category }}{% endcapture %}
   <a class="poc-back" href="{{ back_path | relative_url }}">← 技術</a>
   {% if include.show_title %}<h1>{{ project.title }}</h1>{% endif %}
+  {% include tech-summary.html key=page.project_key %}
+  <nav class="tech-toc" style="font-size:.9rem; margin:.25rem 0 1rem;" aria-label="目次">
+    {% if project.context %}<a href="#context" style="margin-right:.9rem;">課題と手法の選択</a>{% endif %}
+    <a href="#work" style="margin-right:.9rem;">実装・評価した内容</a>
+    {% if project.implementation %}<a href="#implementation" style="margin-right:.9rem;">Vitis AIを使った開発工程</a>{% endif %}
+    {% if project.explanation %}<a href="#explanation" style="margin-right:.9rem;">設計・評価のポイント</a>{% endif %}
+    <a href="#results" style="margin-right:.9rem;">結果</a>
+    {% if project.related %}<a href="#related" style="margin-right:.9rem;">関連する実装・資料</a>{% endif %}
+    {% if project.references %}<a href="#references">参考にした資料</a>{% endif %}
+  </nav>
+  {% if project.tags %}
+  <p class="tech-tags">{% for tag in project.tags %}<span style="border:1px solid #cbd5e1; padding:.05rem .5rem; margin-right:.4rem; font-size:.85rem;">{{ tag }}</span>{% endfor %}</p>
+  {% endif %}
   <p class="poc-lead">{{ project.overview }}</p>
   {% include article-materials.html title=project.paper %}
   {% if project.context %}
-  <h2>課題と手法の選択</h2>
+  <h2 id="context">課題と手法の選択</h2>
   {% for text in project.context %}<p>{{ text }}</p>{% endfor %}
   {% endif %}
-  <h2>実装・評価した内容</h2>
+  <h2 id="work">実装・評価した内容</h2>
   <ul>{% for text in project.work %}<li>{{ text }}</li>{% endfor %}</ul>
   {% if project.work_figures %}
     {% for figure_index in project.work_figures %}{% include article-materials.html figure=figure_index %}{% endfor %}
@@ -20,29 +33,29 @@
     {% include article-materials.html figure=0 %}
   {% endif %}
   {% if project.implementation %}
-  <h2>Vitis AIを使った開発工程</h2>
+  <h2 id="implementation">Vitis AIを使った開発工程</h2>
   {% for section in project.implementation %}
   <h3>{{ section.title }}</h3>
   {% for text in section.paragraphs %}<p>{{ text }}</p>{% endfor %}
   {% endfor %}
   {% endif %}
   {% if project.explanation %}
-  <h2>設計・評価のポイント</h2>
+  <h2 id="explanation">設計・評価のポイント</h2>
   {% for section in project.explanation %}
   <h3>{{ section.title }}</h3>
   {% for text in section.paragraphs %}<p>{{ text }}</p>{% endfor %}
   {% if section.figure != nil %}{% include article-materials.html figure=section.figure %}{% endif %}
   {% endfor %}
   {% endif %}
-  <h2>結果</h2>
+  <h2 id="results">結果</h2>
   {% for text in project.results %}<p>{{ text }}</p>{% endfor %}
   {% unless project.skip_result_figure %}{% include article-materials.html figure=1 %}{% endunless %}
   {% if project.related %}
-  <h2>関連する実装・資料</h2>
+  <h2 id="related">関連する実装・資料</h2>
   <ul>{% for link in project.related %}<li><a href="{{ link.href | relative_url }}">{{ link.label }}</a></li>{% endfor %}</ul>
   {% endif %}
   {% if project.references %}
-  <h2>参考にした資料</h2>
+  <h2 id="references">参考にした資料</h2>
   <ul>{% for reference in project.references %}<li><a href="{{ reference.href }}" target="_blank" rel="noopener">{{ reference.label }}</a></li>{% endfor %}</ul>
   {% endif %}
   {% if site.technical_preview %}

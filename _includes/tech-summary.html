@@ -1,0 +1,24 @@
+{% assign ts = site.data.tech_summaries[include.key] %}
+{% if ts %}
+{% if site.active_lang == 'en' and ts.lead_en %}
+  {% assign ts_lead = ts.lead_en %}{% assign ts_points = ts.points_en %}{% assign ts_audience = ts.audience_en %}{% assign ts_title = 'Summary' %}{% assign ts_audience_label = 'Who this is for' %}
+{% else %}
+  {% assign ts_lead = ts.lead %}{% assign ts_points = ts.points %}{% assign ts_audience = ts.audience %}{% assign ts_title = '概要' %}{% assign ts_audience_label = '対象' %}
+{% endif %}
+<style>
+.tech-summary{border:1px solid #cbd5e1;border-left:4px solid #334155;background:#f8fafc;padding:1rem 1.25rem;margin:1.25rem 0 1.75rem;}
+.tech-summary__title{font-size:.85rem;font-weight:700;letter-spacing:.08em;margin:0 0 .5rem;color:#334155;}
+.tech-summary__lead{font-weight:600;margin:0 0 .6rem;line-height:1.7;}
+.tech-summary ul{margin:0 0 .6rem;padding-left:1.3rem;}
+.tech-summary li{margin:.3rem 0;line-height:1.7;}
+.tech-summary__audience{font-size:.9rem;color:#475569;margin:0;}
+</style>
+<aside class="tech-summary" markdown="0">
+  <p class="tech-summary__title">{{ ts_title }}</p>
+  <p class="tech-summary__lead">{{ ts_lead }}</p>
+  <ul>
+    {% for point in ts_points %}<li>{{ point }}</li>{% endfor %}
+  </ul>
+  {% if ts_audience %}<p class="tech-summary__audience">{{ ts_audience_label }}: {{ ts_audience }}</p>{% endif %}
+</aside>
+{% endif %}

@@ -12,6 +12,7 @@ project_key: green-onion-dnn
 {% if site.active_lang == 'en' %}
 
 ## DNN-Based Green Onion Branching Point Detection
+{% include tech-summary.html key="green-onion-dnn" %}
 
 ### Overview
 
@@ -56,6 +57,7 @@ This work is positioned as a recognition pipeline for automated green onion peel
 {% else %}
 
 ## DNNベースの小ねぎ分岐部検出
+{% include tech-summary.html key="green-onion-dnn" %}
 
 ### 概要
 

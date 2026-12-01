@@ -12,6 +12,7 @@ project_key: facial-expression
 {% if site.active_lang == 'en' %}
 
 ## Facial Expression Recognition on FPGA
+{% include tech-summary.html key="facial-expression" %}
 
 ### Overview
 
@@ -66,6 +67,7 @@ The multi-threading technique enables **25 FPS** at only 2.7 W, achieving **2.4x
 {% else %}
 
 ## FPGA 上での表情認識システム
+{% include tech-summary.html key="facial-expression" %}
 
 ### 概要
 

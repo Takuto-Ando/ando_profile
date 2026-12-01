@@ -1,0 +1,224 @@
+# 技術ページ冒頭の「概要」ボックス用データ。
+# 文面は各ページの既存本文（technical_projects.yml / 各 md / PoC ページ）にある事実だけから作った。
+# 新しい事実・数値を足すときは、本文側にも根拠があることを確認してから追記する。
+# en フィールドがあるページでは英語表示時に英語版を出す。無いページは日本語のまま（本文も日本語のため）。
+
+bitnet:
+  lead: "BitNetの三値重み演算を符号付きINT4命令へ対応付け、実行環境への組込みまで評価した研究。"
+  points:
+    - "三値重みを符号付き4ビット整数の演算レーンへ配置し、int8形式の活性値を2つのINT4断片へ分解して元の整数内積を再構成した。"
+    - "BitNet C++ランタイムの選択した1呼出しをCGLAへオフロードし、データ準備・実行・出力回収の境界を分けて分析した。"
+    - "1呼出しをオフロードしたデコード処理で2.52 トークン/秒を測定し、厳密な経路と近似経路の誤差を区別して評価した。"
+  audience: "低ビットLLMの演算形式とハードウェア命令の対応付けに関心がある人向け。"
+
+ntt:
+  lead: "ML-KEMのNTT演算をCGLAへ載せ、段間配置と転送境界まで含めて実装・評価した研究。"
+  points:
+    - "法q=3329上の8段の基数2巡回NTTを対象に、回転因子を8ビットと4ビットへ分割するバタフライ演算を構成した。"
+    - "先頭2段を41-PE呼出しへ融合し、残りを47-PE呼出しで処理する、計7回の呼出しを連結した。"
+    - "4組の実験条件・105回のFPGA実行で817,152出力係数がCPU参照と一致し、バッチサイズ64で27.5 µs/NTTを測定した。"
+  audience: "暗号演算をアクセラレータへ載せるときの演算分解と正しさの検証の進め方を知りたい人向け。"
+
+ssm:
+  lead: "Mamba系モデルの射影・SSD・状態更新をCGLAへ割り当て、ボトルネックを切り分けた研究。"
+  points:
+    - "射影演算のGEMM、SSDのステップ1、再帰状態更新のカーネルを実装し、DMAを含む呼出し時間とCPU参照との出力差を確認した。"
+    - "集約演算が長い射影演算と、短い集約演算・境界費用に制約されるSSDステップ1とでは、高速化の効き方が違うことを区別した。"
+    - "Mamba-130Mのデコード時間の内訳を計測し、射影演算のGEMVをボトルネックとして確認した。"
+  audience: "SSMをアクセラレータへ載せる際のカーネル分割と性能の読み方を知りたい人向け。"
+
+dpd:
+  lead: "メモリ多項式DPDの複素数積和をCGLAへ割り当て、数値検証と電力評価を行った研究。"
+  points:
+    - "P=5、M=5の奇数次数メモリ多項式における15項の複素数積和演算を割り当てた。"
+    - "係数をローカルメモリに保持し、1024サンプルのタイル上で履歴を進める33段のパイプラインを構成した。"
+    - "NMSE・ACLRの検証は合成PAモデルに対するもので、実際のパワーアンプを計測する線形化試験とは区別している。"
+  audience: "無線向け非線形補償演算のアクセラレータ実装と、評価の切り分けに関心がある人向け。"
+
+kv260:
+  lead: "KV260とVitis AIでモデルの量子化からDPU構成・協調実行・評価までを通した実装記録。"
+  points:
+    - "FP32モデルをVitis AI 2.5のquantizer / compilerで8bit量子化し、DPU向けにコンパイルして実行・評価した。"
+    - "顔検出と表情分類を同じDPUへ載せ、CPU前処理とDPU実行をマルチスレッドで重ねて待ち時間を減らした。"
+    - "処理スレッドを1つから2つへ増やすとスループットは14.69 FPSから25.00 FPS、DPU利用率は22.85%から78.44%になった。"
+  audience: "エッジAIのモデル変換からボード実装・測定までの一連の流れを知りたい人向け。"
+
+network-analyzer:
+  lead: "PythonとScapy、PyQt5で作った、パケット取得・フィルタ・統計表示を行うGUI解析ツール。"
+  points:
+    - "Ethernet、IPv4・IPv6、TCP・UDP、ICMP、ARP等を識別し、パケット一覧とヘッダ詳細を表示する。"
+    - "本人の担当は、プロトコルやポート、送信元・宛先IPで範囲を指定するフィルタリング画面と、その入力検査。"
+    - "プロトコル別の集計や、1秒単位のパケット数を折れ線で見るトラフィック統計の画面を持つ。"
+  audience: "通信の中身を画面で追えるツールを自作した例を知りたい人向け。"
+
+q-snap:
+  lead: "量子化LLMのチャンクサイズを実行時に決め、プリフィルの転送量を減らした実行最適化の研究。"
+  points:
+    - "固定チャンク分割で生じるホスト・デバイス間転送のオーバーヘッドを分析した。"
+    - "ローカルメモリへ収まるサイズを求め、量子化ブロックに合わせてチャンクサイズを動的に選択した。"
+    - "プリフィルのスループットが17.11 トークン/秒から27.70 トークン/秒へ改善し、1.62倍の高速化を報告している。"
+  audience: "LLM実行で、演算器ではなくデータの分け方が効く場面を知りたい人向け。"
+  lead_en: "Runtime chunk sizing for quantized LLMs on a CGLA, cutting prefill transfer overhead."
+  points_en:
+    - "Analyzed the host–device transfer overhead caused by fixed chunk partitioning."
+    - "Derived a chunk size that fits local memory and aligned it to quantization blocks, selecting it dynamically at runtime."
+    - "Prefill throughput improved from 17.11 to 27.70 tokens/s, a 1.62x speedup."
+  audience_en: "For readers who want to see where data partitioning, not compute, decides LLM performance."
+
+asr:
+  lead: "Whisperの音声認識をCGLAへ実装し、FP16内積カーネルと対応範囲を評価した研究。"
+  points:
+    - "FP16からFP32への変換を含む内積演算カーネルを実装し、PEでの演算配置とCPU側に残る処理の分担を整理した。"
+    - "パディングの扱いとLMM容量によって、カーネルの対応範囲が変わることを評価した。"
+    - "FPGA実測と28nm ASIC投影を分けて評価している。LMM 32 KBではカーネルカバレッジが1.39%から93.80%へ改善した。"
+  audience: "音声モデルをGPU以外のアクセラレータへ載せる実装の勘所を知りたい人向け。"
+  lead_en: "Whisper speech recognition implemented on a CGLA, with FP16 dot-product kernels and coverage evaluation."
+  points_en:
+    - "Implemented dot-product kernels including FP16-to-FP32 conversion, and mapped out what runs on the PEs versus what stays on the CPU."
+    - "Evaluated how padding handling and LMM capacity change the range of kernels the accelerator can cover."
+    - "FPGA measurements and 28 nm ASIC projections are reported separately. With 32 KB of LMM, kernel coverage improved from 1.39% to 93.80%."
+  audience_en: "For readers porting speech models to non-GPU accelerators."
+
+generative-ai:
+  lead: "Stable Diffusionの主要演算をCGLAへ実装し、量子化カーネルの流用範囲を調べた研究。"
+  points:
+    - "stable-diffusion.cppの処理をGGML経由で調べ、Q8_0・Q3_Kの内積カーネルを画像生成へ適用した。"
+    - "量子化演算の対応範囲はQ3_Kで10.3%、Q8_0で16.3%と報告されている。"
+    - "FP16/FP32の処理がCPU側に残るため、オフロードしたカーネルの性能と画像生成全体の時間を分けて整理している。"
+  audience: "LLM向けに作ったカーネルが画像生成にも流用できるか、その限界を知りたい人向け。"
+  lead_en: "Stable Diffusion kernels on a CGLA, checking how far LLM quantization kernels carry over to image generation."
+  points_en:
+    - "Traced stable-diffusion.cpp through GGML and applied Q8_0 / Q3_K dot-product kernels to image generation."
+    - "Quantized-kernel coverage was 10.3% for Q3_K and 16.3% for Q8_0."
+    - "FP16/FP32 work stays on the CPU, so offloaded-kernel performance and end-to-end generation time are reported separately."
+  audience_en: "For readers asking whether LLM kernels transfer to image generation, and where they stop working."
+
+imax:
+  lead: "IMAX（CGLA）の構成比較を通じ、ホスト処理と転送が性能を決めることを示した評価研究。"
+  points:
+    - "PEとLMMを交互配置したCGLA上で、量子化LLMカーネルの実装とホスト／アクセラレータの処理分担を評価した。"
+    - "CPU処理、重み転送、演算アレイ実行などの時間内訳を分析した。"
+    - "IMAX3とIMAX4の結果は、ホスト構成などの評価環境と測定区間を対応付けて読み分ける必要がある。"
+  audience: "CGLAというアーキテクチャ自体と、その評価の考え方を知りたい人向け。"
+  lead_en: "An evaluation of the IMAX (CGLA) architecture showing that host processing and data transfer decide performance."
+  points_en:
+    - "Implemented quantized LLM kernels on a CGLA with interleaved PEs and LMM, and evaluated the host/accelerator work split."
+    - "Broke execution time down into CPU processing, weight transfer, and array execution."
+    - "IMAX3 and IMAX4 numbers need to be read against their host configurations and measurement scopes."
+  audience_en: "For readers who want the CGLA architecture itself and how to evaluate it."
+
+facial-expression:
+  lead: "KV260のDPUで顔検出と表情分類をつなぎ、マルチスレッドで利用率とFPSを評価した研究。"
+  points:
+    - "顔検出と表情分類の2つのDNNをDPUへ実装し、カメラ入力から前処理、顔領域検出、分類までを接続した。"
+    - "Vitis AI 2.5でモデルを量子化・変換し、CPU前処理とDPU実行をマルチスレッド化して利用率と処理性能を評価した。"
+    - "2スレッド実行で25 FPS、DPU利用率78.44%を測定した。DPU構成（B512〜B4096）と動作周波数の比較も行っている。"
+  audience: "FPGAエッジAIで、複数のモデルを1つの推論器へ載せる構成を知りたい人向け。"
+  lead_en: "Face detection and expression classification chained on a KV260 DPU, evaluated with multithreaded execution."
+  points_en:
+    - "Implemented two DNNs (face detection and expression classification) on the DPU, connected from camera input through preprocessing to classification."
+    - "Quantized and compiled the models with Vitis AI 2.5, and overlapped CPU preprocessing with DPU execution across threads."
+    - "Measured 25 FPS and 78.44% DPU utilization with two threads, and compared DPU configurations (B512 to B4096) and clock frequencies."
+  audience_en: "For readers building multi-model pipelines on a single FPGA inference engine."
+
+green-onion-dnn:
+  lead: "小ねぎ分岐部をYOLOX検出とMask R-CNN分割の2手法で推定し、条件別に比べた研究。"
+  points:
+    - "YOLOXは分岐部を物体として検出し、Mask R-CNNは芯・葉の領域分割から、葉の枚数が変化する位置で分岐部を推定する。"
+    - "評価は430枚を10分割して10回行い、成功基準は推定y座標と正解の差が50px未満。"
+    - "430枚全体ではYOLOXの正解率89%に対しMask R-CNNは72%、分岐部が遮蔽された39枚ではYOLOX 38%に対しMask R-CNN 89%と、優劣が逆転した。"
+  audience: "検出と領域分割のどちらが効くかが、画像の条件で変わる事例を知りたい人向け。"
+  lead_en: "Green onion branching points estimated two ways — YOLOX detection and Mask R-CNN segmentation — compared by image condition."
+  points_en:
+    - "YOLOX detects the branching point as an object; Mask R-CNN segments core and leaves and locates the point where the leaf count changes."
+    - "Evaluation used 430 images in 10 folds; success means the estimated y coordinate is within 50 px of the ground truth."
+    - "Overall accuracy was 89% for YOLOX versus 72% for Mask R-CNN, but on 39 occluded images the ranking flipped: 38% versus 89%."
+  audience_en: "For readers interested in how the better method changes with image conditions."
+
+green-onion-edge:
+  lead: "ニューラルネットワークを使わず、エッジ検出と特徴量で小ねぎ分岐部の斜線を抽出した研究。"
+  points:
+    - "色と輪郭のマスクで対象領域を絞り、分岐部の推定領域へSobelフィルタとラベリングを適用した。"
+    - "面積・周囲長・角度の特徴量を組み合わせ、分岐部の繊維斜線と、葉の繊維などのノイズを分類した。"
+    - "2024年の論文では、Raspberry Pi 3で検出率90.6%、処理時間455 msを記載している（2023年の報告では検出率92%）。"
+  audience: "軽量な古典画像処理で、エッジ機器向けの検出を組む方法を知りたい人向け。"
+  lead_en: "Branching-point detection for green onions with edge detection and hand-crafted features — no neural network."
+  points_en:
+    - "Narrowed the target region with color and contour masks, then applied a Sobel filter and labeling around the estimated branching area."
+    - "Classified diagonal fiber strokes against leaf-fiber noise using area, perimeter, and angle features."
+    - "The 2024 paper reports 90.6% detection at 455 ms on a Raspberry Pi 3 (the 2023 report recorded 92% detection)."
+  audience_en: "For readers building lightweight classical image processing for edge devices."
+
+llm:
+  lead: "IMAX上でQwenの量子化カーネルを実装し、転送ボトルネックとQ-Snapによる改善を評価した研究。"
+  points:
+    - "Qwen LLMファミリー向けに、FP16・Q8_0・Q3_K・Q6_Kの4種の量子化カーネルをIMAX上に実装した。"
+    - "IMAX3での主なボトルネックはCGLAの演算ではなく、ホスト・アクセラレータ間のデータ転送レイテンシにあると特定した。"
+    - "IMAX4ではRTX 4090比で44.4倍のPDP改善を実証し、Q-Snapではプリフィルスループットが17.11から27.70 tok/sへ1.62倍に改善した。"
+  audience: "LLM推論のエネルギー効率と、ホスト側ボトルネックの関係を知りたい人向け。"
+  lead_en: "Quantized Qwen kernels on IMAX (CGLA), with the transfer bottleneck measured and Q-Snap applied."
+  points_en:
+    - "Implemented four quantized kernel types for the Qwen family on IMAX: FP16, Q8_0, Q3_K, and Q6_K."
+    - "On IMAX3 the main bottleneck was host–accelerator data transfer latency, not CGLA compute."
+    - "IMAX4 demonstrated a 44.4x PDP improvement over RTX 4090; Q-Snap improved prefill throughput 1.62x, from 17.11 to 27.70 tok/s."
+  audience_en: "For readers interested in LLM energy efficiency and host-side bottlenecks."
+
+green-onion:
+  lead: "小ねぎ分岐部検出の全体像として、古典的エッジ検出とYOLOX検出を組み合わせた研究の紹介。"
+  points:
+    - "調製機は外葉が主茎から分岐する分岐部で切断する必要があり、位置誤差が皮むき成功率に直接影響する。"
+    - "背景コントラストが十分な条件ではエッジ検出（Canny / Sobel）と幾何学的特徴抽出を、照明や背景が複雑な条件ではYOLOXベースの検出を使い分ける。"
+    - "農業生産ラインに適したエッジデバイス上で検出パイプラインを実行し、精度と低消費電力のバランスを取る構成。"
+  audience: "小ねぎ検出の2系統を、個別ページ（エッジ検出／DNN）の前に俯瞰したい人向け。"
+  lead_en: "An overview of green onion branching-point detection, combining classical edge detection with YOLOX."
+  points_en:
+    - "The trimming machine must cut at the branching point where outer leaves diverge; position errors directly affect peeling success."
+    - "Edge detection (Canny / Sobel) with geometric features handles simple backgrounds; YOLOX-based detection handles complex lighting and backgrounds."
+    - "The pipeline runs on edge devices suited to agricultural production lines, balancing accuracy against power consumption."
+  audience_en: "For readers who want the two detection approaches side by side before the individual pages."
+
+poc-rs485:
+  lead: "MAX3485でUARTをRS-485化し、終端とバイアスまで組んで対向ノードと通信させた記録。"
+  points:
+    - "構成は MCU / UART ↔ MAX3485 ↔ RS-485 A / B ↔ 対向ノード。"
+    - "MCUのUARTをMAX3485につなぎ、終端は120Ω、バイアスも入れた構成で配線した。"
+    - "この構成で長時間の通信も回した（試験時間やエラー数などの数値は本文に記載がない）。"
+  audience: "UARTを機器間配線へ伸ばすときの、トランシーバ側の組み方を知りたい人向け。"
+
+poc-24v-di:
+  lead: "24V入力を分圧・判定・絶縁・波形整形の段を通してMSPM0へ入れ、割込み検知まで確認したPoC。"
+  points:
+    - "信号経路は 24V入力・分圧 → LM393（基準電圧との比較）→ PC817（フォトカプラ伝達）→ 74HC14（波形整形）→ MSPM0のGPIO割込み。"
+    - "判定・伝達・波形整形を段ごとに分けたのは、どの段で信号が崩れるかを切り分けられるようにするため。"
+    - "24Vを入れて、MSPM0側で割込み検知とファームウェア側のデバウンスが動くところまで確認した。"
+  audience: "産業用の24V入力をマイコンへ入れる回路の段構成を知りたい人向け。"
+
+poc-mspm0:
+  lead: "MSPM0でGPIO割込み・TimerGデバウンス・ADC12連続変換・__WFI待機を一緒に動かした記録。"
+  points:
+    - "PA25の立下りエッジで割込みをかけ、TimerGでデバウンスし、イベント数をUARTへ出力した。"
+    - "PA24でADC12の連続変換を回し、割込みと同時に動かしても止まらないかを見た。"
+    - "保存コードの対象はMSPM0C1104で、SDK 2.11.00.07、SysConfig 1.26.2、UARTは115200 bpsという記録が残っている。"
+  audience: "割込みとサンプリングを共存させる、イベント駆動ファームウェアの組み方を知りたい人向け。"
+
+poc-drv8835:
+  lead: "DRV8835でモータを駆動し、MODE設定ミスと誤配線からの復旧までを残したトラブルの記録。"
+  points:
+    - "MCUの制御信号でDRV8835を駆動し、モータが回ることを確認した。"
+    - "MODE設定は最初間違えていて、直した後に動作した。"
+    - "誤配線時はモータが回らないだけでなくUSB側も不調になり、BOOTSEL＋リセットで復旧した。"
+  audience: "モータドライバが動かないときの設定・配線の切り分け例を知りたい人向け。"
+
+research-index:
+  lead: "技術ページ全体の入口。CGLA、エッジAI、組込みPoC、通信ソフトの4分野から個別ページへ進める。"
+  points:
+    - "Accelerator / HW・SW協調実装: NTT、BitNet、SSM、DPDのCGLA実装と、Q-Snap、ASR、生成AI、IMAXの各ページ。"
+    - "エッジAI / 画像処理は表情認識と小ねぎ検出、KV260の実装。産業用組込みPoCは24V入力、RS-485、MSPM0、モータ駆動の4件。"
+    - "Networking / Software: 通信を観察し解析・表示するために制作したソフトウェア（ネットワークアナライザ）。"
+  audience: "どの技術ページから読むかを決めたい人向け。"
+  lead_en: "Entry point to all technology pages: CGLA accelerators, edge AI, embedded PoCs, and networking software."
+  points_en:
+    - "Accelerator / HW-SW co-design: CGLA implementations of NTT, BitNet, SSM, and DPD, plus Q-Snap, ASR, generative AI, and IMAX pages."
+    - "Edge AI / image processing: facial expression recognition, green onion detection, and the KV260 implementation. Industrial embedded PoCs cover 24V input, RS-485, MSPM0, and motor drive."
+    - "Networking / Software: a packet analyzer built to observe, parse, and display network traffic."
+  audience_en: "For readers deciding where to start."

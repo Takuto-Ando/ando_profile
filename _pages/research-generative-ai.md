@@ -12,6 +12,7 @@ project_key: generative-ai
 {% if site.active_lang == 'en' %}
 
 ## Generative AI on IMAX (CGLA)
+{% include tech-summary.html key="generative-ai" %}
 
 ### Overview
 
@@ -64,6 +65,7 @@ The high latency on IMAX is primarily due to the limited kernel coverage (~10–
 {% else %}
 
 ## 生成 AI の IMAX（CGLA）上での実装
+{% include tech-summary.html key="generative-ai" %}
 
 ### 概要
 

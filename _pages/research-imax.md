@@ -12,6 +12,7 @@ project_key: imax
 {% if site.active_lang == 'en' %}
 
 ## IMAX Architecture
+{% include tech-summary.html key="imax" %}
 
 ### What is IMAX?
 
@@ -61,6 +62,7 @@ Key properties:
 {% else %}
 
 ## IMAX アーキテクチャ
+{% include tech-summary.html key="imax" %}
 
 ### IMAX とは
 

@@ -10,6 +10,7 @@ classes: wide
   <a class="poc-back" href="{{ '/research/#industrial' | relative_url }}">← Technology</a>
   <p class="poc-eyebrow">産業用入出力・マイコン</p>
   <p class="poc-lead">24V入力を分圧してLM393で判定し、PC817と74HC14を通してMSPM0のGPIOに入れた。検知はGPIO割込み、デバウンスはファームウェア側。</p>
+  {% include tech-summary.html key="poc-24v-di" %}
   <h2>システム構成</h2>
   <div class="poc-flow" aria-label="信号経路">
     <span>24V入力・分圧</span><b aria-hidden="true">→</b><span>LM393</span><b aria-hidden="true">→</b><span>PC817</span><b aria-hidden="true">→</b><span>74HC14</span><b aria-hidden="true">→</b><span>MSPM0 GPIO割込み</span><b aria-hidden="true">→</b><span>デバウンス</span>

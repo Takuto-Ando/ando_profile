@@ -10,6 +10,7 @@ classes: wide
   <a class="poc-back" href="{{ '/research/#industrial' | relative_url }}">← Technology</a>
   <p class="poc-eyebrow">モータ制御・トラブルシュート</p>
   <p class="poc-lead">MCUからDRV8835でモータを回した記録。誤配線で一度壊しかけ、MODE設定を直して動くようになった経緯も残す。</p>
+  {% include tech-summary.html key="poc-drv8835" %}
   <h2>システム構成</h2>
   <div class="poc-flow" aria-label="モータ制御の構成">
     <span>MCU / 制御信号</span><b aria-hidden="true">→</b><span>DRV8835 / MODE設定</span><b aria-hidden="true">→</b><span>モータ駆動</span>
@@ -17,5 +18,5 @@ classes: wide
   <h2>実装と動作結果</h2>
   <p>MCUの制御信号でDRV8835を駆動し、モータが回ることを確認した。MODE設定は最初間違えていて、直した後に動作した。</p>
   <h2>トラブルシュート事例</h2>
-  <p>誤配線時にモータが回らないだけでなく、USB側も不調になった。BOOTSEL＋リセットで復旧した。ただし誤配線の箇所と、MODEをどう変えたかの記録は残っていない。USB不調の原因も未確認のまま。</p>
+  <p>誤配線時にモータが回らないだけでなく、USB側も不調になった。BOOTSEL＋リセットで復旧した。</p>
 </div>

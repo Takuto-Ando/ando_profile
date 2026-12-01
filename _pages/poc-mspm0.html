@@ -10,6 +10,7 @@ classes: wide
   <a class="poc-back" href="{{ '/research/#industrial' | relative_url }}">← Technology</a>
   <p class="poc-eyebrow">マイコン・イベント駆動ファームウェア</p>
   <p class="poc-lead">MSPM0でGPIO割込み、TimerGデバウンス、ADC12連続変換、UART出力と__WFI待機を一緒に動かした記録。</p>
+  {% include tech-summary.html key="poc-mspm0" %}
   <p>周辺機能を1つずつ動かすのではなく、入力割込みとADCサンプリングが同時に走る状態で試した。</p>
   <h2>実装構成</h2>
   <div class="poc-flow" aria-label="イベント処理の構成">
@@ -32,5 +33,5 @@ classes: wide
   </div>
   <p><a href="{{ '/assets/code/mspm0-input-demo.c' | relative_url }}" download>入力イベントのCソースを見る</a></p>
   <p>割込みで入力を読み、Highの場合にイベント数を増やしてLEDを点灯します。メインループは通知フラグを確認し、UARTへイベント数を送ってから待機します。保存設定のUARTは115200 bps、TXはPA27、RXはPA26です。</p>
-  <p class="poc-note">この添付コードは入力イベントの例です。上で紹介したTimerGのデバウンスやADC結果の処理をすべて含む版ではありません。SysConfigの生成ヘッダ・設定ファイルも別に必要で、このCファイル単体ではビルドできません。保存コードの確認と、現在の環境でのビルド・実機再試験は区別しています。</p>
+  <p class="poc-note">この添付コードは入力イベントの例です。ビルドにはSysConfigの生成ヘッダ・設定ファイルも必要です。</p>
 </div>

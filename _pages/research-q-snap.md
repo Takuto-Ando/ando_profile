@@ -12,6 +12,7 @@ project_key: q-snap
 {% if site.active_lang == 'en' %}
 
 ## Q-snap: LLM Execution Optimization for CGLA
+{% include tech-summary.html key="q-snap" %}
 
 ### Overview
 
@@ -51,6 +52,7 @@ On the IMAX environment, Q-snap improved prefill throughput from **17.11 tok/s**
 {% else %}
 
 ## CGLA向けLLM実行最適化
+{% include tech-summary.html key="q-snap" %}
 
 ### 概要
 
