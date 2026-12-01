@@ -8,7 +8,6 @@ classes: wide
 {% if site.active_lang == 'en' %}
 
 ## LLM Acceleration on IMAX (CGLA)
-{% include tech-summary.html key="llm" %}
 
 ### Overview
 
@@ -81,7 +80,6 @@ IMAX3 → IMAX4 host bottleneck reduction (LLaMA3 8B, Q8_0):
 {% else %}
 
 ## LLM の IMAX（CGLA）上での高速化
-{% include tech-summary.html key="llm" %}
 
 ### 概要
 

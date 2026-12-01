@@ -6,19 +6,6 @@
   {% capture back_path %}/research/#{{ category }}{% endcapture %}
   <a class="poc-back" href="{{ back_path | relative_url }}">← 技術</a>
   {% if include.show_title %}<h1>{{ project.title }}</h1>{% endif %}
-  {% include tech-summary.html key=page.project_key %}
-  <nav class="tech-toc" style="font-size:.9rem; margin:.25rem 0 1rem;" aria-label="目次">
-    {% if project.context %}<a href="#context" style="margin-right:.9rem;">課題と手法の選択</a>{% endif %}
-    <a href="#work" style="margin-right:.9rem;">実装・評価した内容</a>
-    {% if project.implementation %}<a href="#implementation" style="margin-right:.9rem;">Vitis AIを使った開発工程</a>{% endif %}
-    {% if project.explanation %}<a href="#explanation" style="margin-right:.9rem;">設計・評価のポイント</a>{% endif %}
-    <a href="#results" style="margin-right:.9rem;">結果</a>
-    {% if project.related %}<a href="#related" style="margin-right:.9rem;">関連する実装・資料</a>{% endif %}
-    {% if project.references %}<a href="#references">参考にした資料</a>{% endif %}
-  </nav>
-  {% if project.tags %}
-  <p class="tech-tags">{% for tag in project.tags %}<span style="border:1px solid #cbd5e1; padding:.05rem .5rem; margin-right:.4rem; font-size:.85rem;">{{ tag }}</span>{% endfor %}</p>
-  {% endif %}
   <p class="poc-lead">{{ project.overview }}</p>
   {% include article-materials.html title=project.paper %}
   {% if project.context %}

@@ -10,7 +10,6 @@ classes: wide
   <a class="poc-back" href="{{ '/research/#industrial' | relative_url }}">← Technology</a>
   <p class="poc-eyebrow">マイコン・イベント駆動ファームウェア</p>
   <p class="poc-lead">MSPM0でGPIO割込み、TimerGデバウンス、ADC12連続変換、UART出力と__WFI待機を一緒に動かした記録。</p>
-  {% include tech-summary.html key="poc-mspm0" %}
   <p>周辺機能を1つずつ動かすのではなく、入力割込みとADCサンプリングが同時に走る状態で試した。</p>
   <h2>実装構成</h2>
   <div class="poc-flow" aria-label="イベント処理の構成">
