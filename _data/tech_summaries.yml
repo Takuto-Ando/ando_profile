@@ -209,16 +209,3 @@ poc-drv8835:
     - "誤配線時はモータが回らないだけでなくUSB側も不調になり、BOOTSEL＋リセットで復旧した。"
   audience: "モータドライバが動かないときの設定・配線の切り分け例を知りたい人向け。"
 
-research-index:
-  lead: "技術ページ全体の入口。CGLA、エッジAI、組込みPoC、通信ソフトの4分野から個別ページへ進める。"
-  points:
-    - "Accelerator / HW・SW協調実装: NTT、BitNet、SSM、DPDのCGLA実装と、Q-Snap、ASR、生成AI、IMAXの各ページ。"
-    - "エッジAI / 画像処理は表情認識と小ねぎ検出、KV260の実装。産業用組込みPoCは24V入力、RS-485、MSPM0、モータ駆動の4件。"
-    - "Networking / Software: 通信を観察し解析・表示するために制作したソフトウェア（ネットワークアナライザ）。"
-  audience: "どの技術ページから読むかを決めたい人向け。"
-  lead_en: "Entry point to all technology pages: CGLA accelerators, edge AI, embedded PoCs, and networking software."
-  points_en:
-    - "Accelerator / HW-SW co-design: CGLA implementations of NTT, BitNet, SSM, and DPD, plus Q-Snap, ASR, generative AI, and IMAX pages."
-    - "Edge AI / image processing: facial expression recognition, green onion detection, and the KV260 implementation. Industrial embedded PoCs cover 24V input, RS-485, MSPM0, and motor drive."
-    - "Networking / Software: a packet analyzer built to observe, parse, and display network traffic."
-  audience_en: "For readers deciding where to start."

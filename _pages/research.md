@@ -13,7 +13,6 @@ classes: wide
 <div class="pub-page" markdown="0">
   <div class="pub-page__hero">
     <h1 class="page-heading">Technology</h1>
-    {% include tech-summary.html key="research-index" %}
   </div>
 
   <div class="bp-grid">
@@ -35,7 +34,6 @@ classes: wide
 <div class="pub-page" markdown="0">
   <div class="pub-page__hero">
     <h1 class="page-heading">Technology</h1>
-    {% include tech-summary.html key="research-index" %}
   </div>
 
   <div class="bp-grid">
