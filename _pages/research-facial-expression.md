@@ -38,7 +38,7 @@ Two DNN models share a single DPU through time-division:
 2. **Lightweight CNN** (expression classification): classifies detected faces into 7 emotion categories on FER-2013
 
 <div markdown="0" style="display:flex;flex-wrap:wrap;gap:1.5rem;margin:1.5rem 0;align-items:flex-start;">
-  <img src="{{ '/assets/images/fpga_system_fig.png' | relative_url }}" alt="FPGA system overview" style="width:48%;min-width:220px;border:1px solid #E2E8F0;">
+  <img src="{{ '/assets/images/fpga_system_fig.jpg' | relative_url }}" alt="FPGA system overview" style="width:48%;min-width:220px;border:1px solid #E2E8F0;">
   <img src="{{ '/assets/images/fer_system.png' | relative_url }}" alt="Expression recognition system" style="width:48%;min-width:220px;border:1px solid #E2E8F0;">
 </div>
 
@@ -92,7 +92,7 @@ The multi-threading technique enables **25 FPS** at only 2.7 W, achieving **2.4x
 2. **軽量 CNN**（表情分類）：検出した顔を FER-2013 の7感情カテゴリに分類
 
 <div markdown="0" style="display:flex;flex-wrap:wrap;gap:1.5rem;margin:1.5rem 0;align-items:flex-start;">
-  <img src="{{ '/assets/images/fpga_system_fig.png' | relative_url }}" alt="FPGA システム概要" style="width:48%;min-width:220px;border:1px solid #E2E8F0;">
+  <img src="{{ '/assets/images/fpga_system_fig.jpg' | relative_url }}" alt="FPGA システム概要" style="width:48%;min-width:220px;border:1px solid #E2E8F0;">
   <img src="{{ '/assets/images/fer_system.png' | relative_url }}" alt="表情認識システム" style="width:48%;min-width:220px;border:1px solid #E2E8F0;">
 </div>
 

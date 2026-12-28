@@ -197,9 +197,9 @@
       label: マルチスレッド実装原稿（CANDARW 2024）
       source: ando_profile/assets/pdfs/paper/candar2024gca.pdf
   figures:
-    - src: /assets/images/fpga_system_fig.png
+    - src: /assets/images/fpga_system_fig.jpg
       caption: 表情認識システムの既存構成図。
-      source: ando_profile/assets/images/fpga_system_fig.png
+      source: ando_profile/assets/images/fpga_system_fig.jpg
     - src: /assets/images/fer_system.png
       caption: 表情認識システムの既存図。
       source: ando_profile/assets/images/fer_system.png

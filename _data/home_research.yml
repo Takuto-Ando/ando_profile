@@ -53,7 +53,7 @@
     - label: Edge and Server
       kind: neutral
 - href: /research/facial-expression/
-  image: /assets/images/fpga_system2.png
+  image: /assets/images/fpga_system2.jpg
   caption_ja: FPGA マルチタスク構成
   caption_en: FPGA multi-task stack
   title_ja: KV260のDPUによる表情認識システム

@@ -34,7 +34,7 @@
   {% if section.figure != nil %}{% include article-materials.html figure=section.figure %}{% endif %}
   {% endfor %}
   {% endif %}
-  <h2 id="results">結果</h2>
+  <h2 id="project-results">結果</h2>
   {% for text in project.results %}<p>{{ text }}</p>{% endfor %}
   {% unless project.skip_result_figure %}{% include article-materials.html figure=1 %}{% endunless %}
   {% if project.related %}

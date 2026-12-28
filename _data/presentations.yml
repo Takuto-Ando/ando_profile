@@ -53,7 +53,7 @@ posters:
   - label: SOCC 2025
     title_ja: CGLAによるLLM推論
     title_en: LLM Inference on a CGLA
-    image: /assets/images/socc_poster.png
+    image: /assets/images/socc_poster.jpg
     id: llm-offload
     projects: [imax]
     pdf: /assets/pdfs/socc2025_poster.pdf
@@ -62,7 +62,7 @@ posters:
   - label: SASIMI 2025
     title_ja: IMAX3・IMAX4 の評価
     title_en: IMAX3 / IMAX4 Evaluation
-    image: /assets/images/sasimi2025_poster.png
+    image: /assets/images/sasimi2025_poster.jpg
     id: imax-prototype
     projects: [imax]
     pdf: /assets/pdfs/sasimi2025_poster.pdf
@@ -71,7 +71,7 @@ posters:
   - label: SASIMI 2024
     title_ja: FPGAによる表情認識
     title_en: Facial Expression Recognition on FPGA
-    image: /assets/images/sasimi_poster.png
+    image: /assets/images/sasimi_poster.jpg
     id: facial-prototype
     projects: [facial-expression, kv260]
     pdf: /assets/pdfs/sasimi_poster.pdf

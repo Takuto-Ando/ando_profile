@@ -120,7 +120,7 @@ groups:
         sources:
           - path: ando_profile/_pages/research-facial-expression.md
             kind: 既存の研究紹介
-          - path: ando_profile/assets/images/fpga_system_fig.png
+          - path: ando_profile/assets/images/fpga_system_fig.jpg
             kind: 既存の構成図
           - path: ando_profile/assets/pdfs/tokukenn_thesis.pdf
             kind: 2025年1月の専攻科特別研究II論文
@@ -128,7 +128,7 @@ groups:
             kind: 2024年の初期DPU実装。顔検出モデルはYOLOv2 tiny
           - path: ando_profile/assets/pdfs/paper/candar2024gca.pdf
             kind: 2024年のマルチスレッド実装原稿
-        image: /assets/images/fpga_system_fig.png
+        image: /assets/images/fpga_system_fig.jpg
         gallery:
           - src: /assets/images/fer_system.png
             caption: 表情認識システムの既存図

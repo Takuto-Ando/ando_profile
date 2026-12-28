@@ -22,9 +22,9 @@ Best Paper Awardは、独創性、技術的な質、会議テーマとの関連�
 **Authors:** Takuto Ando, Ayumu Takeuchi, Yu Eto, Yoshifumi Munakata, Yasuhiko Nakashima
 
 <figure style="max-width: 60%; height: auto;" class="align-center">
-  <img src="{{ site.url }}{{ site.baseurl }}/assets/images/ICISN_2.PNG" alt="">
+  <img src="{{ site.url }}{{ site.baseurl }}/assets/images/ICISN_2.jpg" alt="">
 </figure>
 
 <figure style="max-width: 60%; height: auto;" class="align-center">
-  <img src="{{ site.url }}{{ site.baseurl }}/assets/images/ICISN_3.png" alt="">
+  <img src="{{ site.url }}{{ site.baseurl }}/assets/images/ICISN_3.jpg" alt="">
 </figure>

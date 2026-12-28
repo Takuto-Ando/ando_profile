@@ -43,7 +43,7 @@ Designed and evaluated **IMAX4** — featuring an Intel Xeon server CPU and PCIe
   <img src="{{ '/assets/images/llama-web.png' | relative_url }}" alt="LLM on IMAX" style="width:48%;min-width:220px;border:1px solid #E2E8F0;">
 </div>
 
-### Results
+### Results {#llm-results}
 
 Energy efficiency comparison (Qwen3 LLM family, Q8_0 quantization):
 
