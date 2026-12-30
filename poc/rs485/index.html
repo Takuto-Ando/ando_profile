@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-title-ja="RS-485通信 PoC - Ando Takuto" data-title-en="RS-485通信 PoC - Ando Takuto">
+<html lang="ja" data-title-ja="RS-485通信 PoC - Ando Takuto" data-title-en="RS-485 Communication PoC - Ando Takuto">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -13,21 +13,21 @@
 </head>
 <body>
 <a class="skip" href="#main"><span data-ja="本文へ移動" data-en="Skip to content">本文へ移動</span></a>
-<div class="v" id="top"><header class="hd"><a class="br" href="../../index.html#home">Ando Takuto</a><nav aria-label="メニュー"><a href="../../index.html#home"><span data-ja="ホーム" data-en="Home">ホーム</span></a><a href="../../index.html#about"><span data-ja="自己紹介" data-en="About">自己紹介</span></a><a aria-current="page" href="../../index.html#technology"><span data-ja="研究" data-en="Research">研究</span></a><a href="../../index.html#biography"><span data-ja="経歴" data-en="Biography">経歴</span></a><a href="../../index.html#publications"><span data-ja="研究業績" data-en="Publications">研究業績</span></a><a href="../../index.html#materials"><span data-ja="資料" data-en="Materials">資料</span></a><a href="../../posts/index.html"><span data-ja="投稿" data-en="Posts">投稿</span></a></nav><div class="lang" role="group" aria-label="言語 / Language"><button type="button" data-lang="ja" lang="ja" aria-pressed="true">日本語</button><span aria-hidden="true">/</span><button type="button" data-lang="en" lang="en" aria-pressed="false">English</button></div></header><main id="main"><article class="ar"><p class="bk"><a href="../../index.html#technology"><span data-ja="研究の一覧へ戻る" data-en="Back to Research">研究の一覧へ戻る</span></a></p><h1>RS-485通信 PoC</h1><div class="bo" lang="ja">
+<div class="v" id="top"><header class="hd"><a class="br" href="../../index.html#home">Ando Takuto</a><nav aria-label="メニュー" data-ja-label="メニュー" data-en-label="Menu"><a href="../../index.html#home"><span data-ja="ホーム" data-en="Home">ホーム</span></a><a href="../../index.html#about"><span data-ja="自己紹介" data-en="About">自己紹介</span></a><a aria-current="page" href="../../index.html#technology"><span data-ja="研究" data-en="Research">研究</span></a><a href="../../index.html#biography"><span data-ja="経歴" data-en="Biography">経歴</span></a><a href="../../index.html#publications"><span data-ja="研究業績" data-en="Publications">研究業績</span></a><a href="../../index.html#materials"><span data-ja="資料" data-en="Materials">資料</span></a><a href="../../posts/index.html"><span data-ja="投稿" data-en="Posts">投稿</span></a></nav><div class="lang" role="group" aria-label="言語 / Language"><button type="button" data-lang="ja" lang="ja" aria-pressed="true">日本語</button><span aria-hidden="true">/</span><button type="button" data-lang="en" lang="en" aria-pressed="false">English</button></div></header><main id="main"><article class="ar"><p class="bk"><a href="../../index.html#technology"><span data-ja="研究の一覧へ戻る" data-en="Back to Research">研究の一覧へ戻る</span></a></p><h1><span data-ja="RS-485通信 PoC" data-en="RS-485 Communication PoC">RS-485通信 PoC</span></h1><div class="bo">
 
   
   
-  <p class="lead">MAX3485でMCUのUARTをRS-485に変換し、対向ノードと通信させた記録。バス側は120Ω終端とバイアス入り。</p>
-  <p>UARTだけでは届かない機器間配線を想定して、トランシーバ側の終端とバイアスまで含めて組んだ。</p>
-  <h2>システム構成</h2>
-  <div class="poc-flow" aria-label="通信経路">
-    <span>MCU / UART</span><b>↔</b><span>MAX3485</span><b>↔</b><span>RS-485 A / B</span><b>↔</b><span>対向ノード</span>
+  <p class="lead" data-ja="MAX3485でMCUのUARTをRS-485に変換し、対向ノードと通信させた記録。バス側は120Ω終端とバイアス入り。" data-en="Record of converting an MCU UART to RS-485 via a MAX3485 transceiver and communicating with a peer node, with 120 Ω termination and biasing on the bus side.">MAX3485でMCUのUARTをRS-485に変換し、対向ノードと通信させた記録。バス側は120Ω終端とバイアス入り。</p>
+  <p data-ja="UARTだけでは届かない機器間配線を想定して、トランシーバ側の終端とバイアスまで含めて組んだ。" data-en="Designed for inter-device wiring beyond the reach of plain UART, including termination and biasing on the transceiver side.">UARTだけでは届かない機器間配線を想定して、トランシーバ側の終端とバイアスまで含めて組んだ。</p>
+  <h2 data-ja="システム構成" data-en="System Architecture">システム構成</h2>
+  <div class="poc-flow" aria-label="通信経路" data-ja-label="通信経路" data-en-label="Communication path">
+    <span>MCU / UART</span><b>↔</b><span>MAX3485</span><b>↔</b><span>RS-485 A / B</span><b>↔</b><span data-ja="対向ノード" data-en="Peer node">対向ノード</span>
   </div>
-  <h2>やったこと</h2>
-  <h3>配線</h3>
-  <p>MCUのUARTをMAX3485につなぎ、A/B線で対向ノードと接続した。終端は120Ω、バイアスも入れた構成。</p>
-  <h3>長時間試験</h3>
-  <p>この構成で長時間の通信も回した。ただし試験時間・ボーレート・フレーム数とエラー数の記録は残っていないので、安定性の数値はここには書けない。</p>
+  <h2 data-ja="やったこと" data-en="Implementation and Testing">やったこと</h2>
+  <h3 data-ja="配線" data-en="Wiring">配線</h3>
+  <p data-ja="MCUのUARTをMAX3485につなぎ、A/B線で対向ノードと接続した。終端は120Ω、バイアスも入れた構成。" data-en="Connected the MCU UART to the MAX3485 and linked it to the peer node over the A/B lines, with 120 Ω termination and bias resistors.">MCUのUARTをMAX3485につなぎ、A/B線で対向ノードと接続した。終端は120Ω、バイアスも入れた構成。</p>
+  <h3 data-ja="長時間試験" data-en="Long-Duration Test">長時間試験</h3>
+  <p data-ja="この構成で長時間の通信も回した。ただし試験時間・ボーレート・フレーム数とエラー数の記録は残っていないので、安定性の数値はここには書けない。" data-en="Long-duration communication was also run with this setup; however, logs of test duration, baud rate, frame count, and error count were not retained, so stability figures are not reported here.">この構成で長時間の通信も回した。ただし試験時間・ボーレート・フレーム数とエラー数の記録は残っていないので、安定性の数値はここには書けない。</p>
 </div></article></main><footer class="ft"><p>© 2026 Ando Takuto</p></footer></div>
 <script src="../../assets/site.js"></script>
 </body>
