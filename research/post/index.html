@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja" data-title-ja="IMAX3とllama.cppで実現するGUIチャット - Ando Takuto" data-title-en="IMAX3とllama.cppで実現するGUIチャット - Ando Takuto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IMAX3とllama.cppで実現するGUIチャット - Ando Takuto</title>
+<meta name="description" content="我々のプロジェクト(LENZO)では、汎用アクセラレータIMAX上で大規模言語モデル（LLM）を動作させるにあたり、llama.cpp フレームワークのサーバー機能を中核に据えています。これにより、単なる性能評価にとどまらず、実用的なGUIチャット機能を構築しました。">
+<meta property="og:title" content="IMAX3とllama.cppで実現するGUIチャット - Ando Takuto"><meta property="og:description" content="我々のプロジェクト(LENZO)では、汎用アクセラレータIMAX上で大規模言語モデル（LLM）を動作させるにあたり、llama.cpp フレームワークのサーバー機能を中核に据えています。これにより、単なる性能評価にとどまらず、実用的なGUIチャット機能を構築しました。"><meta property="og:type" content="website">
+<meta name="theme-color" content="#cc0000">
+<link rel="canonical" href="https://takuto-ando.github.io/ando_profile/research/post/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M0%200h16v16H0z%22/%3E%3Cpath%20fill%3D%22%23c00%22%20d%3D%22M0%200h16v5H0z%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main"><span data-ja="本文へ移動" data-en="Skip to content">本文へ移動</span></a>
+<div class="v" id="top"><header class="hd"><a class="br" href="../../index.html#home">Ando Takuto</a><nav aria-label="メニュー"><a href="../../index.html#home"><span data-ja="ホーム" data-en="Home">ホーム</span></a><a href="../../index.html#about"><span data-ja="自己紹介" data-en="About">自己紹介</span></a><a href="../../index.html#technology"><span data-ja="研究" data-en="Research">研究</span></a><a href="../../index.html#biography"><span data-ja="経歴" data-en="Biography">経歴</span></a><a href="../../index.html#publications"><span data-ja="研究業績" data-en="Publications">研究業績</span></a><a href="../../index.html#materials"><span data-ja="資料" data-en="Materials">資料</span></a><a aria-current="page" href="../../posts/index.html"><span data-ja="投稿" data-en="Posts">投稿</span></a></nav><div class="lang" role="group" aria-label="言語 / Language"><button type="button" data-lang="ja" lang="ja" aria-pressed="true">日本語</button><span aria-hidden="true">/</span><button type="button" data-lang="en" lang="en" aria-pressed="false">English</button></div></header><main id="main"><article class="ar"><p class="bk"><a href="../../posts/index.html"><span data-ja="投稿の一覧へ戻る" data-en="Back to Posts">投稿の一覧へ戻る</span></a></p><p class="mt">2025.11.15 / <span data-ja="研究" data-en="Research">研究</span></p><h1>IMAX3とllama.cppで実現するGUIチャット</h1><div class="bo" lang="ja"><p>我々のプロジェクト(LENZO)では、汎用アクセラレータIMAX上で大規模言語モデル（LLM）を動作させるにあたり、<code>llama.cpp</code> フレームワークのサーバー機能を中核に据えています。これにより、単なる性能評価にとどまらず、<strong>実用的なGUIチャット機能</strong>を構築しました。</p>
+<p>English follows Japanese. </p>
+<p><code>llama.cpp</code> が提供するサーバー機能は、HTTP APIを通じてLLMの推論機能を提供します。これを用いて、GUIチャットアプリケーションを構築することができます。</p>
+<figure>
+  <img src="../../assets/images/llama-web.png" alt="" loading="lazy">
+</figure>
+
+<p>私は、奈良先端大コンピューティング・アーキテクチャ研究室のIMAX3 Host SoCでこのサーバーを稼働させ、そのAPIを利用するGUIチャットインターフェースを構築しました。これにより、ユーザーはWebブラウザなどから、電力効率の高いIMAXプラットフォーム上で動作するLLMと対話することが可能になります。</p>
+<figure>
+  <img src="../../assets/images/LLMchat_demo.gif" alt="" loading="lazy">
+</figure>
+
+<h3>処理の役割分担: GUIサーバー と IMAXアクセラレータ</h3>
+<p>ホストCPUとIMAXアクセラレータが以下のように役割を分担しています。</p>
+<ul>
+<li><strong>ホスト (ARM Cortex-A72プロセッサ)</strong><ul>
+<li>Linux OS上で <code>llama.cpp</code> サーバーを実行</li>
+<li>GUIからのHTTPリクエスト（チャット入力）の受付と応答。</li>
+<li>プロンプトのトークン化、KVキャッシュ管理、最終的なSoftmax演算など、複雑な制御やシーケンシャルな処理を担当。</li>
+</ul>
+</li>
+<li><strong>IMAX (アクセラレータ)</strong><ul>
+<li><code>llama.cpp</code> の CPUバックエンドプログラムを修正することで、推論のボトルネックとなる処理をIMAXが実行</li>
+<li>GUIからのリクエストに基づき、Transformerの行列演算をオフロード実行。</li>
+<li>グループワイズで量子化された重みのデコード、行列演算、累算を効率的にパイプライン処理。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h3>カスタム演算とデータ転送最適化</h3>
+<p>IMAXは、GGUFのQ8_0、Q2_K、Q3_K、Q6_K といった多様な量子化スキームに対応しています。さらにIMAXのPE（Processing Element）は、<strong><code>OP_FML3</code></strong> のようなカスタムALU操作（演算命令）を駆使します。これにより、量子化された重みのデコード処理を、演算パイプラインの途中でオンザフライで行うことが可能です。さらに、PEとLMMを交互に配置するCGLAアーキテクチャと非同期実行、パイプライン化により、データ転送のオーバーヘッドを最小限に抑え、チャット応答のレイテンシを削減します。</p>
+<hr />
+<h3>E2E評価</h3>
+<p>多くの研究が理論的なピーク性能（TOPS/W）に注目する中、我々は <code>llama.cpp</code> サーバーを用いたGUIチャットという実用的なE2Eアプリケーションを通じて、システム全体の現実的な性能を評価しています。
+28nm ASICプロセスへの性能予測では、IMAXはRTX 4090と比較しても高い電力効率（PDPで最大44.4倍、EDPで最大11.5倍改善）を示しています。</p>
+<h3>展望: Hugging Face エコシステムとの統合</h3>
+<p>今回の成果は、さらなる発展の可能性があります。
+<code>llama.cpp</code> サーバーのAPIはOpenAI互換のものも提供されており、Hugging Faceなどの外部ツールとの連携も容易です。これにより、IMAXの強力なハードウェア性能を、広範なAI開発者コミュニティに提供できる可能性があります。</p>
+<hr />
+<h3>まとめ</h3>
+<p>IMAXプラットフォームは、「llama.cppサーバーがGUIからの対話を受け付け」「IMAX計算コアが重い推論処理を高速実行」「LMMとDMAがデータ転送を最適化する」という協調処理により、低消費電力で実用的なGUIチャット機能を実現しています。</p>
+<hr />
+<h2>GUI Chat Application with IMAX and llama.cpp</h2>
+<p>In our project, we use the <code>llama.cpp</code> server running on the IMAX3 Host SoC to provide a practical GUI chat application on top of a power‑efficient accelerator platform.<br />
+By exposing the LLM through an HTTP API, users can interact with the model from a web browser while the heavy computation is offloaded to IMAX.</p>
+<h3>Division of Responsibilities: GUI Server and IMAX Accelerator</h3>
+<p>The host CPU (ARM Cortex‑A72) runs Linux and executes the <code>llama.cpp</code> server.<br />
+It receives chat requests from the GUI via HTTP, performs tokenization, manages KV caches, and handles control‑intensive, sequential operations such as the final Softmax.<br />
+Meanwhile, the IMAX accelerator takes over the bottleneck matrix‑heavy parts of the Transformer, executing them efficiently in response to GUI requests.<br />
+This clear split of responsibilities allows the system to deliver responsive chat experiences while keeping power consumption low.</p>
+<h3>Custom Operations and Data Movement Optimization</h3>
+<p>IMAX supports multiple GGUF quantization schemes such as Q8_0, Q2_K, Q3_K, and Q6_K.<br />
+Its Processing Elements (PEs) use custom ALU operations like <strong><code>OP_FML3</code></strong> to decode quantized weights on the fly as part of the compute pipeline.<br />
+By combining the CGLA architecture (alternating PEs and LMMs), asynchronous execution, and pipelining, the design minimizes data‑transfer overhead and reduces end‑to‑end response latency in chat.</p>
+<h3>End‑to‑End Evaluation</h3>
+<p>Rather than focusing only on theoretical peak performance (e.g., TOPS/W), we evaluate the system using a realistic end‑to‑end GUI chat application built on the <code>llama.cpp</code> server.<br />
+When projected to a 28 nm ASIC process, IMAX shows significantly better power efficiency than an RTX 4090 GPU, achieving up to 44.4× improvement in PDP and up to 11.5× improvement in EDP.</p>
+<h3>Outlook: Integration with the Hugging Face Ecosystem</h3>
+<p>The <code>llama.cpp</code> server offers OpenAI‑compatible APIs, making it easy to connect with external tools and ecosystems such as Hugging Face.<br />
+This opens the door for a wide range of developers to leverage IMAX’s hardware strengths through familiar, high‑level tooling and workflows.</p>
+<h3>Conclusion</h3>
+<p>By combining the <code>llama.cpp</code> server on the host, the IMAX compute cores for heavy inference, and optimized data movement through LMM and DMA, the IMAX platform delivers a practical, low‑power GUI chat experience.<br />
+This architecture demonstrates how tightly integrated hardware and software can bring state‑of‑the‑art LLM capabilities to energy‑efficient accelerator platforms.</p></div></article></main><footer class="ft"><p>© 2026 Ando Takuto</p></footer></div>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

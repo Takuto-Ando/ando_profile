@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja" data-title-ja="高専 本科の卒業研究 - Ando Takuto" data-title-en="高専 本科の卒業研究 - Ando Takuto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>高専 本科の卒業研究 - Ando Takuto</title>
+<meta name="description" content="本科5年次では、小ねぎの皮むき位置を検出するシステムの研究を行いました。検出対象は葉の分岐部であり、開発したシステムでは、分岐部の繊維斜線をエッジ検出により検出しました。この手法はDNNベースの手法よりも軽量であり、演算性能の低いデバイスでも低消費電力で動作可能です。">
+<meta property="og:title" content="高専 本科の卒業研究 - Ando Takuto"><meta property="og:description" content="本科5年次では、小ねぎの皮むき位置を検出するシステムの研究を行いました。検出対象は葉の分岐部であり、開発したシステムでは、分岐部の繊維斜線をエッジ検出により検出しました。この手法はDNNベースの手法よりも軽量であり、演算性能の低いデバイスでも低消費電力で動作可能です。"><meta property="og:type" content="website">
+<meta name="theme-color" content="#cc0000">
+<link rel="canonical" href="https://takuto-ando.github.io/ando_profile/reserch/post-cat1/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M0%200h16v16H0z%22/%3E%3Cpath%20fill%3D%22%23c00%22%20d%3D%22M0%200h16v5H0z%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main"><span data-ja="本文へ移動" data-en="Skip to content">本文へ移動</span></a>
+<div class="v" id="top"><header class="hd"><a class="br" href="../../index.html#home">Ando Takuto</a><nav aria-label="メニュー"><a href="../../index.html#home"><span data-ja="ホーム" data-en="Home">ホーム</span></a><a href="../../index.html#about"><span data-ja="自己紹介" data-en="About">自己紹介</span></a><a href="../../index.html#technology"><span data-ja="研究" data-en="Research">研究</span></a><a href="../../index.html#biography"><span data-ja="経歴" data-en="Biography">経歴</span></a><a href="../../index.html#publications"><span data-ja="研究業績" data-en="Publications">研究業績</span></a><a href="../../index.html#materials"><span data-ja="資料" data-en="Materials">資料</span></a><a aria-current="page" href="../../posts/index.html"><span data-ja="投稿" data-en="Posts">投稿</span></a></nav><div class="lang" role="group" aria-label="言語 / Language"><button type="button" data-lang="ja" lang="ja" aria-pressed="true">日本語</button><span aria-hidden="true">/</span><button type="button" data-lang="en" lang="en" aria-pressed="false">English</button></div></header><main id="main"><article class="ar"><p class="bk"><a href="../../posts/index.html"><span data-ja="投稿の一覧へ戻る" data-en="Back to Posts">投稿の一覧へ戻る</span></a></p><p class="mt">2025.01.06 / <span data-ja="研究" data-en="Research">研究</span></p><h1>高専 本科の卒業研究</h1><div class="bo" lang="ja"><p>本科5年次では、小ねぎの皮むき位置を検出するシステムの研究を行いました。検出対象は葉の分岐部であり、開発したシステムでは、分岐部の繊維斜線をエッジ検出により検出しました。この手法はDNNベースの手法よりも軽量であり、演算性能の低いデバイスでも低消費電力で動作可能です。</p>
+<h2>概要</h2>
+<p>本研究では、エッジ検出を利用して小ねぎの皮むき位置を高精度かつ低消費電力で検出するシステムを開発しました。対象となるのは葉の分岐部であり、DNN（ディープニューラルネットワーク）ベースの手法と比較して軽量なエッジ検出アルゴリズムを採用しています。これにより、演算性能の低いデバイス上でも効率的に動作可能なシステムを実現しました。</p>
+<h2>研究背景</h2>
+<p>近年、農業分野における自動化技術の進展が求められており、特に植物の成長管理や収穫プロセスの自動化が注目されています。小ねぎの皮むき位置の正確な検出は、品質管理や効率的な収穫に直結する重要な課題です。従来の方法では、画像処理や機械学習を用いた手法が用いられてきましたが、これらは計算資源を多く消費し、エッジデバイスでのリアルタイム処理には適していませんでした。</p>
+<h2>研究目的</h2>
+<p>本研究の主な目的は、以下の通りです：</p>
+<ol>
+<li>小ねぎの葉の分岐部を高精度に検出するアルゴリズムの開発。</li>
+<li>エッジデバイス（Raspberry Pi 3）上で効率的に動作するシステムの実装。</li>
+<li>低消費電力かつリアルタイムで動作可能なシステムの評価。</li>
+</ol>
+<h2>提案手法</h2>
+<h3>エッジ検出による分岐部検出</h3>
+<p>本研究では、DNNベースの重いモデルではなく、エッジ検出（Cannyエッジ検出）を用いて小ねぎの葉の分岐部を検出します。この手法は、計算資源の少ないデバイスでも効率的に動作可能であり、リアルタイム処理に適しています。</p>
+<h3>システム構成</h3>
+<p>システムは以下の主要コンポーネントで構成されています：</p>
+<ul>
+<li><strong>カメラモジュール</strong>：小ねぎの葉を撮影し、画像データを取得。</li>
+<li><strong>エッジ検出アルゴリズム</strong>：取得した画像から分岐部のエッジを検出。</li>
+<li><strong>評価モジュール</strong>：検出結果の精度を評価。</li>
+</ul>
+<h3>実装環境</h3>
+<ul>
+<li><strong>ハードウェア</strong>：Raspberry Pi 3</li>
+<li><strong>ソフトウェア</strong>：Python、OpenCV</li>
+</ul>
+<h2>実験と評価</h2>
+<h3>実験設定</h3>
+<ul>
+<li><strong>データセット</strong>：多様な小ねぎの葉を撮影</li>
+<li><strong>評価指標</strong>：分岐部検出率（正確率）、処理時間</li>
+</ul>
+<h3>結果</h3>
+<ul>
+<li><strong>分岐部検出率</strong>：90.6%</li>
+<li><strong>処理時間</strong>：455ms/フレーム</li>
+</ul>
+<h3>考察</h3>
+<p>本手法は、DNNベースの手法に比べて軽量であり、処理時間も大幅に短縮されています。Raspberry Pi 3という低性能デバイス上でも実装可能であり、農業現場でのリアルタイム応用が期待されます。</p>
+<h2>発表および論文</h2>
+<p>本研究の成果をまとめ、以下の国内論文誌に投稿しました：</p>
+<h3>スライド</h3>
+<div class="slide">
+  <iframe 
+    src="https://speakerdeck.com/player/c7b3504555f44de5b096338248f5b426" title="エッジ検出を用いた小ねぎ分岐部の検出" loading="lazy"
+  >
+  </iframe>
+</div>
+
+<h3>論文：</h3>
+<p>卒業研究の内容をまとめて、以下の国内論文誌に投稿しました。</p>
+<p><strong>安藤 拓翔</strong>, 井上 優良
+  "エッジデバイス上におけるリアルタイム小ねぎ分岐部位置検出,"
+  農業情報研究, vol. 33, no. 2, pp. 73-80, July 2024.
+  DOI: <a target="_blank" rel="noopener" href="https://doi.org/10.3173/air.33.73">10.3173/air.33.73</a></p></div></article></main><footer class="ft"><p>© 2026 Ando Takuto</p></footer></div>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
